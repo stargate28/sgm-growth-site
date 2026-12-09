@@ -74,7 +74,8 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 @media (max-width:420px){.brand small{display:none}}
 .nav-login{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600;font-size:14px;color:var(--navy);padding:8px 10px;border-radius:999px;text-decoration:none}
 .nav-login:hover{background:var(--surface)}
-@media (max-width:1180px){.nav-login span{display:none}.nav-login{padding:8px}}
+@media (max-width:1360px){.nav-login span{display:none}.nav-login{padding:8px}}
+.nav ul a{white-space:nowrap}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding-block:64px 80px}
@@ -169,7 +170,11 @@ input[type=range]:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{font-size:14.5px;font-weight:600;padding:8px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
 /* language toggle */
-.lang{display:inline-flex;border:2px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.lang{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;background:var(--surface);color:var(--muted)}
+.lang select{font:700 13px var(--body);border:0;background:transparent;color:var(--fg);padding:5px 4px;border-radius:999px;cursor:pointer;width:78px;text-overflow:ellipsis}
+.lang select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.lang-note{font-size:12px;color:var(--muted);margin-top:8px}
+@media (max-width:420px){.lang{padding:2px 2px 2px 7px;gap:3px}.lang select{width:66px;font-size:12px}.lang svg{width:14px;height:14px}}
 .lang button{font:700 13px var(--body);border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .lang button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -415,10 +420,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <div class="nav-right">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="lang-en" aria-pressed="true">EN</button>
-        <button type="button" id="lang-es" aria-pressed="false">ES</button>
-      </div>
+      <label class="lang lang-pick" title="Language / Idioma / Ngôn ngữ / 語言">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+        <select id="lang-select" aria-label="Language"><option value="en">English</option><option value="es">Español</option></select>
+      </label>
+      <span hidden><button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-es" aria-pressed="false">ES</button></span>
       <a class="nav-login" href="https://portal.sgmgrowth.com" aria-label="Client login" title="Client login"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Log in</span></a>
       <a class="btn btn-primary" href="#plan-finder">Take the quiz</a>
     </div>
@@ -1335,5 +1341,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 })();
 </script>
 <script src="https://crm.sgmgrowth.com/widget.js" data-key="sgm-growth-solutions" data-color="#1F3A5F" defer></script>
+<script>
+/* Language picker: English and Spanish are our own words; every other language is a Google translation of this page. */
+(function(){
+  var PINNED = [["vi", "Tiếng Việt (Vietnamese)"], ["zh-CN", "中文 简体 · 普通话 (Chinese Simplified, Mandarin)"], ["zh-TW", "中文 繁體 (Chinese Traditional)"], ["yue", "粵語 · 廣東話 (Cantonese)"], ["ht", "Kreyòl ayisyen (Haitian Creole)"], ["pt", "Português (Brazil)"], ["ko", "한국어 (Korean)"], ["tl", "Filipino / Tagalog"], ["hi", "हिन्दी (Hindi)"]], ALL = [["af", "Afrikaans"], ["sq", "Shqip"], ["am", "አማርኛ"], ["ar", "العربية"], ["hy", "Հայերեն"], ["as", "অসমীয়া"], ["ay", "Aymar"], ["az", "Azərbaycan"], ["bm", "Bamanankan"], ["eu", "Euskara"], ["be", "Беларуская"], ["bn", "বাংলা"], ["bho", "भोजपुरी"], ["bs", "Bosanski"], ["bg", "Български"], ["ca", "Català"], ["ceb", "Cebuano"], ["ny", "Chichewa"], ["co", "Corsu"], ["hr", "Hrvatski"], ["cs", "Čeština"], ["da", "Dansk"], ["dv", "ދިވެހި"], ["doi", "डोगरी"], ["nl", "Nederlands"], ["eo", "Esperanto"], ["et", "Eesti"], ["ee", "Eʋegbe"], ["fi", "Suomi"], ["fr", "Français"], ["fy", "Frysk"], ["gl", "Galego"], ["ka", "ქართული"], ["de", "Deutsch"], ["el", "Ελληνικά"], ["gn", "Avañe’ẽ"], ["gu", "ગુજરાતી"], ["ha", "Hausa"], ["haw", "ʻŌlelo Hawaiʻi"], ["iw", "עברית"], ["hmn", "Hmoob"], ["hu", "Magyar"], ["is", "Íslenska"], ["ig", "Igbo"], ["ilo", "Ilokano"], ["id", "Bahasa Indonesia"], ["ga", "Gaeilge"], ["it", "Italiano"], ["ja", "日本語"], ["jw", "Basa Jawa"], ["kn", "ಕನ್ನಡ"], ["kk", "Қазақ"], ["km", "ខ្មែរ"], ["rw", "Kinyarwanda"], ["gom", "कोंकणी"], ["kri", "Krio"], ["ku", "Kurdî"], ["ckb", "کوردی"], ["ky", "Кыргызча"], ["lo", "ລາວ"], ["la", "Latina"], ["lv", "Latviešu"], ["ln", "Lingála"], ["lt", "Lietuvių"], ["lg", "Luganda"], ["lb", "Lëtzebuergesch"], ["mk", "Македонски"], ["mai", "मैथिली"], ["mg", "Malagasy"], ["ms", "Bahasa Melayu"], ["ml", "മലയാളം"], ["mt", "Malti"], ["mi", "Māori"], ["mr", "मराठी"], ["mni-Mtei", "ꯃꯤꯇꯩꯂꯣꯟ"], ["lus", "Mizo"], ["mn", "Монгол"], ["my", "မြန်မာ"], ["ne", "नेपाली"], ["no", "Norsk"], ["or", "ଓଡ଼ିଆ"], ["om", "Oromoo"], ["ps", "پښتو"], ["fa", "فارسی"], ["pl", "Polski"], ["pa", "ਪੰਜਾਬੀ"], ["qu", "Runasimi"], ["ro", "Română"], ["ru", "Русский"], ["sm", "Gagana Sāmoa"], ["sa", "संस्कृतम्"], ["gd", "Gàidhlig"], ["nso", "Sepedi"], ["sr", "Српски"], ["st", "Sesotho"], ["sn", "chiShona"], ["sd", "سنڌي"], ["si", "සිංහල"], ["sk", "Slovenčina"], ["sl", "Slovenščina"], ["so", "Soomaali"], ["su", "Basa Sunda"], ["sw", "Kiswahili"], ["sv", "Svenska"], ["tg", "Тоҷикӣ"], ["ta", "தமிழ்"], ["tt", "Татар"], ["te", "తెలుగు"], ["th", "ไทย"], ["ti", "ትግርኛ"], ["ts", "Xitsonga"], ["tr", "Türkçe"], ["tk", "Türkmen"], ["ak", "Twi"], ["uk", "Українська"], ["ur", "اردو"], ["ug", "ئۇيغۇرچە"], ["uz", "Oʻzbek"], ["cy", "Cymraeg"], ["xh", "isiXhosa"], ["yi", "ייִדיש"], ["yo", "Yorùbá"], ["zu", "isiZulu"]];
+  var sel = document.getElementById('lang-select'); if (!sel) return;
+  function group(label, list){ var g = document.createElement('optgroup'); g.label = label;
+    list.forEach(function(l){ var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; g.appendChild(o); }); sel.appendChild(g); }
+  group('Popular in Central Florida', PINNED); group('All languages', ALL);
+  var SITE = 'https://sgmgrowth.com';
+  var onProxy = /\.translate\.goog$/.test(location.hostname);
+  var params = new URLSearchParams(location.search);
+  if (onProxy) {
+    sel.value = params.get('_x_tr_tl') || 'en';
+    var note = document.createElement('p'); note.className = 'lang-note';
+    note.textContent = 'This page was translated automatically by Google Translate. The English version is the official one.';
+    var foot = document.querySelector('footer .wrap'); if (foot) foot.appendChild(note);
+  } else {
+    sel.value = document.documentElement.lang === 'es' ? 'es' : 'en';
+  }
+  sel.addEventListener('change', function(){
+    var v = sel.value;
+    if (v === 'en' || v === 'es') {
+      if (onProxy) { try { localStorage.setItem('sgm-lang', v); } catch (e) {} location.href = SITE + '/'; return; }
+      document.getElementById(v === 'es' ? 'lang-es' : 'lang-en').click(); return;
+    }
+    location.href = 'https://sgmgrowth-com.translate.goog/?_x_tr_sl=en&_x_tr_tl=' + encodeURIComponent(v) + '&_x_tr_hl=' + encodeURIComponent(v) + '&_x_tr_pto=wapp' + location.hash;
+  });
+})();
+</script>
 </body>
 </html>
